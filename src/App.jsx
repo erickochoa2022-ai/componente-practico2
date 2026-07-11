@@ -1,35 +1,47 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 
 function App() {
   const categorias = ['Tecnología', 'Oficina', 'Hogar', 'Alimentos', 'Otra']
 
-  const [productos, setProductos] = useState([
-    {
-      id: 1,
-      nombre: 'Monitor LG 24 pulgadas',
-      precio: 185.50,
-      categoria: 'Tecnología',
-    },
-    {
-      id: 2,
-      nombre: 'Cuaderno universitario',
-      precio: 3.25,
-      categoria: 'Oficina',
-    },
-    {
-      id: 3,
-      nombre: 'Lámpara de mesa',
-      precio: 18.90,
-      categoria: 'Hogar',
-    },
-  ])
+  const [productos, setProductos] = useState(() => {
+    const productosGuardados = localStorage.getItem('productos')
+
+    if (productosGuardados !== null) {
+      return JSON.parse(productosGuardados)
+    }
+
+    return [
+      {
+        id: 1,
+        nombre: 'Monitor LG 24 pulgadas',
+        precio: 185.50,
+        categoria: 'Tecnología',
+      },
+      {
+        id: 2,
+        nombre: 'Cuaderno universitario',
+        precio: 3.25,
+        categoria: 'Oficina',
+      },
+      {
+        id: 3,
+        nombre: 'Lámpara de mesa',
+        precio: 18.90,
+        categoria: 'Hogar',
+      },
+    ]
+  })
 
   const [nombre, setNombre] = useState('')
   const [precio, setPrecio] = useState('')
   const [categoria, setCategoria] = useState('')
   const [filtroCategoria, setFiltroCategoria] = useState('Todos')
   const [mensajeError, setMensajeError] = useState('')
+
+  useEffect(() => {
+    localStorage.setItem('productos', JSON.stringify(productos))
+  }, [productos])
 
   function guardarProducto(evento) {
     evento.preventDefault()
